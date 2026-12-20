@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lattafa Concept Core
  * Description: Private catalogue import foundation.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Text Domain: lattafa-concept-core
  */
 defined('ABSPATH') || exit;
@@ -71,3 +71,30 @@ add_filter('woocommerce_structured_data_product', function ($markup) {
     return $markup;
 }, 99);
 add_filter('wp_robots', function ($robots) { $robots['noindex'] = true; $robots['nofollow'] = true; return $robots; });
+
+// Native product search and deliberately non-transactional concept bag.
+add_shortcode('lc_product_search', function () {
+    return '<form class="lc-search" role="search" method="get" action="' . esc_url(home_url('/')) . '"><label class="screen-reader-text" for="lc-search">Search fragrances</label><input id="lc-search" type="search" name="s" placeholder="Search fragrances" value="' . esc_attr(get_search_query(false)) . '"><input type="hidden" name="post_type" value="product"><button type="submit">Search</button></form>';
+});
+function lc_demo_product_button($product = null) {
+    if (!is_object($product) || !is_a($product, 'WC_Product') || $product->get_status() !== 'publish' || strpos($product->get_sku(), 'LC-') !== 0) return '';
+    return '<button type="button" class="lc-demo-add" data-lc-id="' . esc_attr((string) $product->get_id()) . '" data-lc-name="' . esc_attr($product->get_name()) . '" data-lc-url="' . esc_url($product->get_permalink()) . '">Add to preview bag</button>';
+}
+add_action('woocommerce_after_shop_loop_item', function () { global $product; echo lc_demo_product_button($product); }, 20);
+add_action('woocommerce_single_product_summary', function () { global $product; echo lc_demo_product_button($product); }, 35);
+add_filter('render_block_woocommerce/product-button', function ($content, $block, $instance) {
+    if (!function_exists('wc_get_product')) return $content;
+    $id = $instance->context['postId'] ?? 0;
+    if (!$id && is_singular('product')) $id = get_queried_object_id();
+    return $content . lc_demo_product_button($id ? wc_get_product($id) : null);
+}, 10, 3);
+add_shortcode('lc_preview_bag', function () {
+    return '<div class="lc-bag" data-lc-demo-page="bag" data-shop="' . esc_url(wc_get_page_permalink('shop')) . '" data-checkout="' . esc_url(home_url('/preview-checkout/')) . '"><p>Loading preview bag…</p></div><noscript>JavaScript is required to use the preview bag. No order or payment is processed.</noscript>';
+});
+add_shortcode('lc_preview_checkout', function () {
+    return '<div class="lc-bag" data-lc-demo-page="checkout" data-bag="' . esc_url(home_url('/preview-bag/')) . '"><p>Loading preview summary…</p></div><noscript>JavaScript is required to use the preview summary.</noscript>';
+});
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_script('lc-demo-bag', plugins_url('assets/demo-bag.js', __FILE__), [], '0.3.0', true);
+    wp_enqueue_style('lc-demo-bag', plugins_url('assets/demo-bag.css', __FILE__), [], '0.3.0');
+});

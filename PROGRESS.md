@@ -26,3 +26,9 @@
 - Actual WordPress theme 0.2.2 active; live hero returned 200, byte-identical 1600x900 single-frame WebP.
 - `wordpress-deploy` branch packages only custom theme and core plugin for destination `/wp-content`. Connecting the branch to WordPress.com was refused: owner must connect GitHub and install WordPress.com GitHub app on repo. Automatic deployment NOT configured.
 - WordPress private preview expires January 2027 if not renewed; do not launch official or commercial site.
+
+## Free native WordPress preview update — 2026-12-20
+- No paid subscription purchased. Manual plugin/theme ZIP installation replaces paid GitHub auto-deployment; both 0.3.0 packages active.
+- Native product search and local-only preview bag/checkout summary implemented; privacy, preview bag and preview checkout pages created within the existing private site. These pages must be recreated on a new WordPress install.
+- HTTP 200 verified for shop, Khamrah product, Khamrah search, preview bag, preview checkout, privacy. Robots noindex/nofollow confirmed. Desktop browser test PASS: add Khamrah, quantity increment to 2, checkout summary carries quantity, order disabled, remove empties bag. No real payments/orders.
+- Remaining: duplicate native mini cart/login and social widgets, shop duplicate demo buttons, mobile/RTL and accessibility QA, full catalogue/content and exact A1–G3 master brief. Preview is temporary; permanent WordPress origin and auto-deployment not configured.
