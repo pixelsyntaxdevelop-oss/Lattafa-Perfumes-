@@ -8,3 +8,9 @@
 - A1–G3: NOT VERIFIED (exact master brief unavailable). Do not mark complete without evidence.
 - Remaining: full source collection, approved content, actual WP/WooCommerce setup and testing, language integration, all Woo templates, QA and production origin.
 - Tests: Node worker unit smoke test PASS; inline JS syntax and seed data uniqueness/placeholder checks PASS. Playwright browser test BLOCKED: executable missing in local environment. Docker/PHP tests NOT RUN.
+
+## Cloudflare preview deployment
+- Live: https://lattafa-concept-preview.pixelsyntaxdevelop.workers.dev/ (password-protected; credentials kept outside Git).
+- Deployment ID: 0d21bba18f34469ba5d41f75a7469cf2; implementation commit 8d35044b3bcff42f2f89d9004f43a984865c8dcf.
+- Live checks PASS: unauthenticated HTTP 401, authenticated HTTP 200; both WebP assets HTTP 200 and byte-identical to source; HTML byte-identical to source.
+- Direct API deployment, not yet automatic GitHub deployment. Browser interaction QA and WordPress runtime remain pending. This is not production-ready.
