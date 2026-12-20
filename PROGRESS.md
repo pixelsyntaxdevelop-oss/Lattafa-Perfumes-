@@ -1,0 +1,10 @@
+# Project progress
+## 2026-12-20 — Initial recovery and concept implementation
+- Prior milestone work and master brief not present in GitHub; no original known-issue list available.
+- Fresh seed dataset: four sourced product names/categories/sizes/selected notes; prices null, Arabic placeholder, no ratings or claims. Product facts sourced from direct URL records. Not a full catalogue.
+- Original illustrative hero and product-panel photos; not actual product packaging.
+- Standalone responsive storefront prototype: category filters, search, product detail, browser-local demo bag, checkout preview; no personal data/order/payment processing. Arabic layout switch with translation placeholders; not a completed translation.
+- WordPress foundation: local Docker compose, block theme tokens/parts and draft-only WP-CLI importer. WordPress/WooCommerce runtime tests not yet executed; no PHP/Docker runtime in current environment.
+- A1–G3: NOT VERIFIED (exact master brief unavailable). Do not mark complete without evidence.
+- Remaining: full source collection, approved content, actual WP/WooCommerce setup and testing, language integration, all Woo templates, QA and production origin.
+- Tests: Node worker unit smoke test PASS; inline JS syntax and seed data uniqueness/placeholder checks PASS. Playwright browser test BLOCKED: executable missing in local environment. Docker/PHP tests NOT RUN.

@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes: [db_data:/var/lib/mysql]
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:8080:80"]
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wordpress/wp-content/themes/lattafa-concept:/var/www/html/wp-content/themes/lattafa-concept:ro
+      - ./wordpress/wp-content/plugins/lattafa-concept-core:/var/www/html/wp-content/plugins/lattafa-concept-core:ro
+  wpcli:
+    image: wordpress:cli-php8.3
+    depends_on: [wordpress]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wordpress/wp-content/themes/lattafa-concept:/var/www/html/wp-content/themes/lattafa-concept:ro
+      - ./wordpress/wp-content/plugins/lattafa-concept-core:/var/www/html/wp-content/plugins/lattafa-concept-core:ro
+      - ./data:/data:ro
+volumes:
+  db_data:
+  wp_data:
