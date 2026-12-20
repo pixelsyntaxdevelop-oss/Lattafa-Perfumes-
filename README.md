@@ -14,3 +14,6 @@ docker compose run --rm wpcli lattafa import --file=/data/products.json
 All imported products remain drafts and have no prices. Never use this as a production store without implementing and testing the remaining brief. See PLAN.md and PROGRESS.md.
 ## Cloudflare Worker preview
 `node cloudflare/build.mjs && node tests/worker.mjs` generates the bundled assets module and validates the Worker. Deploy the two modules together with a secret-text PREVIEW_PASSWORD binding (never commit the password), then enable the Worker subdomain. Username: preview. This is a protected prototype, not the WordPress runtime.
+
+## Native WordPress preview
+The separate WordPress.com private preview runs the custom theme, core plugin and WooCommerce. No real orders, prices or payments. The Cloudflare gateway supports redirecting authorised visitors to WordPress. Keep preview URL and password outside Git.

@@ -14,3 +14,9 @@
 - Deployment ID: 0d21bba18f34469ba5d41f75a7469cf2; implementation commit 8d35044b3bcff42f2f89d9004f43a984865c8dcf.
 - Live checks PASS: unauthenticated HTTP 401, authenticated HTTP 200; both WebP assets HTTP 200 and byte-identical to source; HTML byte-identical to source.
 - Direct API deployment, not yet automatic GitHub deployment. Browser interaction QA and WordPress runtime remain pending. This is not production-ready.
+
+## Native WordPress private preview — 2026-12-20
+- WordPress.com Atomic preview provisioned; WooCommerce 11.4.1 active; custom block theme Lattafa Concept 0.2.2 and core plugin 0.2.0 installed. Share token is not committed.
+- Four published sample WooCommerce products inside coming-soon preview; three categories and illustrative images. No prices; concept plugin disables purchasing and reviews, strips offer/review schema.
+- Home, shop, category archives, product, cart, about and contact HTTP 200 with share cookie. Checkout redirects to empty cart. Native front page configured. Desktop inspected; hero asset corrected and reinstalled. Mobile and end-to-end checkout QA pending.
+- Cloudflare gateway source supports protected redirect to actual WordPress preview. WP_PREVIEW_URL and PREVIEW_PASSWORD must remain secrets. Full brief and audit A1–G3 not available; approval pending.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Lattafa Concept Core
  * Description: Private catalogue import foundation.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Text Domain: lattafa-concept-core
  */
 defined('ABSPATH') || exit;
@@ -59,3 +59,15 @@ if (defined('WP_CLI') && WP_CLI) {
         WP_CLI::success(count($records).' draft products imported/updated.');
     });
 }
+
+// This private concept must never accept live transactions or fabricate availability.
+add_filter('woocommerce_is_purchasable', '__return_false', 99);
+add_filter('woocommerce_variation_is_purchasable', '__return_false', 99);
+add_filter('woocommerce_product_get_reviews_allowed', '__return_false', 99);
+add_filter('woocommerce_product_tabs', function ($tabs) { unset($tabs['reviews']); return $tabs; }, 99);
+add_filter('woocommerce_get_availability_text', function () { return '[CLIENT TO PROVIDE]'; }, 99);
+add_filter('woocommerce_structured_data_product', function ($markup) {
+    unset($markup['offers'], $markup['aggregateRating'], $markup['review']);
+    return $markup;
+}, 99);
+add_filter('wp_robots', function ($robots) { $robots['noindex'] = true; $robots['nofollow'] = true; return $robots; });
