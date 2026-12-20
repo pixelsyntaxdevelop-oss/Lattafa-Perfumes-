@@ -20,3 +20,9 @@
 - Four published sample WooCommerce products inside coming-soon preview; three categories and illustrative images. No prices; concept plugin disables purchasing and reviews, strips offer/review schema.
 - Home, shop, category archives, product, cart, about and contact HTTP 200 with share cookie. Checkout redirects to empty cart. Native front page configured. Desktop inspected; hero asset corrected and reinstalled. Mobile and end-to-end checkout QA pending.
 - Cloudflare gateway source supports protected redirect to actual WordPress preview. WP_PREVIEW_URL and PREVIEW_PASSWORD must remain secrets. Full brief and audit A1–G3 not available; approval pending.
+
+## Gateway deployment and source sync
+- Cloudflare direct API deployment f7c9106ea2f24e51aa09b0ddbc4c79b3: anonymous 401, authenticated 302 to native WordPress preview, /prototype 200 identical to source. Both preview credentials remain secrets.
+- Actual WordPress theme 0.2.2 active; live hero returned 200, byte-identical 1600x900 single-frame WebP.
+- `wordpress-deploy` branch packages only custom theme and core plugin for destination `/wp-content`. Connecting the branch to WordPress.com was refused: owner must connect GitHub and install WordPress.com GitHub app on repo. Automatic deployment NOT configured.
+- WordPress private preview expires January 2027 if not renewed; do not launch official or commercial site.
